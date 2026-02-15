@@ -1,0 +1,5 @@
+{
+  "name": "AgentForge - Multi-Agent Dev Environment",
+  "description": "A high-performance dev tool that uses parallel Gemini agents to implement features and bug fixes directly in your GitHub repositories with real-time logging and PR automation.",
+  "requestFramePermissions": []
+}
