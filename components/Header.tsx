@@ -1,8 +1,15 @@
 
 import React from 'react';
-import { Box, Sparkles } from 'lucide-react';
+import { Box, Sparkles, Undo2, Redo2 } from 'lucide-react';
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ canUndo, canRedo, onUndo, onRedo }) => {
   return (
     <header className="h-16 bg-[#111] border-b border-[#222] flex items-center px-6 justify-between z-10">
       <div className="flex items-center gap-3">
@@ -20,6 +27,33 @@ const Header: React.FC = () => {
       </div>
       
       <div className="flex items-center gap-6 text-sm font-medium">
+        <div className="flex items-center gap-1 border-x border-[#222] px-6 h-10">
+          <button 
+            onClick={onUndo}
+            disabled={!canUndo}
+            className={`p-2 rounded-lg transition-all ${
+              canUndo 
+                ? 'text-gray-300 hover:bg-white/5 hover:text-white' 
+                : 'text-gray-700 cursor-not-allowed'
+            }`}
+            title="Undo (Ctrl+Z)"
+          >
+            <Undo2 size={18} />
+          </button>
+          <button 
+            onClick={onRedo}
+            disabled={!canRedo}
+            className={`p-2 rounded-lg transition-all ${
+              canRedo 
+                ? 'text-gray-300 hover:bg-white/5 hover:text-white' 
+                : 'text-gray-700 cursor-not-allowed'
+            }`}
+            title="Redo (Ctrl+Shift+Z)"
+          >
+            <Redo2 size={18} />
+          </button>
+        </div>
+
         <nav className="flex gap-6 text-gray-400">
           <a href="#" className="hover:text-white transition-colors">Workspaces</a>
           <a href="#" className="hover:text-white transition-colors">History</a>
